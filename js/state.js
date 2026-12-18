@@ -25,8 +25,8 @@ export const S = {
 };
 
 export const DEFAULT_PROFILE = {
-  sex: 'm', age: 20, height: 190, weight: 80,
-  activity: 1.6, goal: 'bulk', rate: 0.25
+  sex: 'm', age: 21, height: 190, weight: 80,
+  activity: 1.6, goal: 'bulk', rate: 0.35
 };
 
 export const ACTIVITY = [
@@ -48,7 +48,7 @@ export function mealForNow() {
 }
 
 export const GOALS = {
-  bulk: { label: '增肌', rate: 0.25, protein: 1.9, fatPct: 0.25 },
+  bulk: { label: '增肌', rate: 0.35, protein: 2.1, fatPct: 0.25 },
   cut: { label: '减脂', rate: 0.4, protein: 2.2, fatPct: 0.25 },
   maintain: { label: '维持', rate: 0, protein: 2.0, fatPct: 0.28 }
 };
@@ -106,6 +106,28 @@ export async function logTargets(prev, next, reason = 'manual') {
   return rec;
 }
 
+/* ---------- 目标公式迁移（v0.2.2：增肌 0.35kg/周、蛋白 2.1g/kg） ---------- */
+const TARGET_FORMULA_V = 2;
+
+async function migrateTargetFormula() {
+  if ((S.meta.formulaV || 1) >= TARGET_FORMULA_V) return;
+  if (S.profile && S.profile.goal === 'bulk' && S.profile.rate === 0.25) {
+    S.profile.rate = 0.35;
+    await setSetting('profile', S.profile);
+  }
+  const t = S.targets;
+  const oldDefault = t && t.goal === 'bulk' && t.rate === 0.25
+    && t.kcal === 3300 && t.p === 152 && t.f === 92 && t.c === 466;
+  if (oldDefault) {
+    const nx = computeTargets(S.profile);
+    await logTargets(t, nx, 'recompute');
+    S.targets = nx;
+    await setSetting('targets', nx);
+  }
+  S.meta.formulaV = TARGET_FORMULA_V;
+  await setSetting('meta', S.meta);
+}
+
 /* ---------- 启动 ---------- */
 export async function boot() {
   await ensureSeed();
@@ -126,6 +148,7 @@ export async function boot() {
   S.planLog = Array.isArray(planLog) ? planLog : [];
   S.plan = normalizePlan(plan);
   if (!S.meta.createdAt) { S.meta.createdAt = Date.now(); await setSetting('meta', S.meta); }
+  await migrateTargetFormula();
 
   await reloadFoods();
   await reloadTraining();
