@@ -7,7 +7,6 @@ import * as plan from './views/plan.js';
 import * as train from './views/train.js';
 import * as trends from './views/trends.js';
 import * as me from './views/me.js';
-import { clearRest } from './views/train.js';
 
 const VIEWS = { today, plan, train, trends, me };
 const TABS = [
@@ -37,7 +36,6 @@ function renderTabs() {
 async function show() {
   const hash = (location.hash || '').replace(/^#\/?/, '') || 'today';
   const next = VIEWS[hash] ? hash : 'today';
-  if (prevView && prevView !== next) clearRest();
   prevView = next;
   S.view = next;
 

@@ -410,6 +410,33 @@ export async function finishActive(rpe, note) {
   return { session, sets };
 }
 
+/* 三大项：每个动作记一条重量×次数；同一天共用一个 session */
+export async function addStrengthRecord(exerciseId, weight, reps, date) {
+  const ex = S.exerciseMap.get(exerciseId);
+  if (!ex) throw new Error('动作不存在');
+  const w = Number(weight) || 0;
+  const r = Number(reps) || 0;
+  if (w <= 0 || r <= 0) throw new Error('重量和次数要大于 0');
+  const d = date || todayISO();
+  const sid = 'strength-' + d;
+  const sess = S.sessions.find((s) => s.id === sid);
+  if (!sess) {
+    await db.put('sessions', {
+      id: sid, date: d, split: '力量', startedAt: Date.now(), endedAt: Date.now(),
+      duration: 0, rpe: null, note: ''
+    });
+  }
+  const idx = S.sets.filter((s) => s.sessionId === sid && s.exerciseId === exerciseId).length;
+  const set = {
+    id: uid('st'), sessionId: sid, date: d,
+    exerciseId, muscle: ex.muscle || '',
+    idx, weight: w, reps: r, rpe: null
+  };
+  await db.put('sets', set);
+  await reloadTraining();
+  return set;
+}
+
 /* 最近 7 天各肌群有效组数 */
 export function weeklyVolume(days = 7) {
   const from = addDaysISO(todayISO(), -(days - 1));

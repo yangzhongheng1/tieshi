@@ -90,6 +90,9 @@ function hero() {
 function quickRow() {
   const w = S.day.weight;
   const todaySession = S.sessions.find((s) => s.date === S.date);
+  const trainSub = todaySession
+    ? (todaySession.split === '力量' ? '已记录' : (todaySession.duration || 0) + ' 分钟')
+    : '还没练';
   return h('div', { class: 'stat-grid', style: { marginTop: '12px' } },
     h('div', { class: 'stat', onclick: () => openWeightSheet(() => refresh()), style: { cursor: 'pointer' } },
       h('div', { class: 'k' }, '体重' + (w ? ' · ' + (S.day.weighCond || '') : '')),
@@ -99,7 +102,7 @@ function quickRow() {
     h('div', { class: 'stat', style: { cursor: 'pointer' }, onclick: () => { location.hash = '#/train'; } },
       h('div', { class: 'k' }, '今日训练'),
       h('div', { class: 'v' }, todaySession ? todaySession.split : '—'),
-      h('div', { class: 'd' }, todaySession ? (todaySession.duration || 0) + ' 分钟' : '还没练')
+      h('div', { class: 'd' }, trainSub)
     )
   );
 }

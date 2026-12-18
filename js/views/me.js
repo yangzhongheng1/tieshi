@@ -323,7 +323,7 @@ export async function render() {
   root.append(h('div', { class: 'card' },
     h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, '关于')),
     h('div', { class: 'hint' },
-      '铁食 v0.2.5 · 本地优先，数据只存在这台手机上。\n',
+      '铁食 v0.2.6 · 本地优先，数据只存在这台手机上。\n',
       '加到桌面：浏览器菜单 →「添加到主屏幕」。\n',
       '安装后断网也能用。'
     )
