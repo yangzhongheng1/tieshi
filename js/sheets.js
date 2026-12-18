@@ -74,6 +74,7 @@ export function openFoodPicker(opts = {}) {
     );
     for (const c of CATS) {
       if (c === '自定义') continue;
+      if (!S.foods.some((f) => f.cat === c)) continue;
       chipRow.append(mk(c, mode === 'cat' && cat === c, () => { mode = 'cat'; cat = c; rerender(); }));
     }
 

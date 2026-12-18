@@ -1,5 +1,5 @@
 /* 铁食 service worker —— cache-first, 离线可用 */
-const VERSION = 'tieshi-v0.2.4';
+const VERSION = 'tieshi-v0.2.5';
 const CORE = [
   './',
   './index.html',
