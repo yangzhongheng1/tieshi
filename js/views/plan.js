@@ -1,17 +1,9 @@
-/* 计划：我的计划（固定项 + 今日实际记录 + 剩余建议） */
+/* 计划：我的计划（今日实际记录 + 剩余建议） */
 
 import { h, icon, refresh, todayISO } from '../ui.js';
 import { S, totals } from '../state.js';
 import { buildPlan } from '../plan.js';
 import { openFoodPicker } from '../sheets.js';
-
-/* 每天固定吃的东西：即使今天页没记，也会自动计入 */
-const FIXED_FOODS = [
-  { foodId: 'f_milk_prostokvashino', grams: 930, label: '牛奶', note: '1 瓶 930ml', meal: '全天' },
-  { foodId: 'f_whey', grams: 60, label: '蛋白粉', note: '2 勺', meal: '睡前' },
-  { foodId: 'f_egg', grams: 210, label: '鸡蛋', note: '3 个', meal: '早餐' },
-  { foodId: 'f_peanut_butter_pure', grams: 23, label: '花生酱', note: '23g', meal: '早餐' }
-];
 
 /* 剩余部分只从这些常吃食物里补：鸡胸/米饭/土豆/香蕉/少量油 */
 const SUGGEST_SLOTS = [
@@ -21,33 +13,6 @@ const SUGGEST_SLOTS = [
   { id: 's_banana', meal: '睡前', foodId: 'f_banana', grams: 0, role: 'C', share: 0.2 },
   { id: 'd_oil', meal: '晚餐', foodId: 'f_olive_oil', grams: 0, role: 'F', share: 1 }
 ];
-
-function sumByFood(entries, foodId) {
-  return entries
-    .filter((e) => e.foodId === foodId)
-    .reduce((s, e) => s + (Number(e.grams) || 0), 0);
-}
-
-function foodEntry(food, grams) {
-  return {
-    date: todayISO(), meal: '固定项', foodId: food.id, name: food.name, grams,
-    kcal: food.kcal, p: food.p, f: food.f, c: food.c, fiber: food.fiber || 0
-  };
-}
-
-function calcFixed(entries) {
-  const rows = [];
-  const reserves = [];
-  for (const item of FIXED_FOODS) {
-    const food = S.foodMap.get(item.foodId);
-    if (!food) continue;
-    const logged = sumByFood(entries, item.foodId);
-    const missing = Math.max(0, item.grams - logged);
-    if (missing > 0) reserves.push(foodEntry(food, missing));
-    rows.push({ ...item, food, logged, missing });
-  }
-  return { rows, reserves };
-}
 
 function cardHead(title, sub) {
   return h('div', { style: { padding: '14px 16px 8px' } },
@@ -71,7 +36,7 @@ function topbar() {
       h('div', { class: 'brand-mark' }, '铁'),
       h('div', null,
         h('div', { class: 'brand-name' }, '我的计划'),
-        h('div', { class: 'brand-sub' }, '固定项 + 今日记录 · 自动补差')
+        h('div', { class: 'brand-sub' }, '只按今日记录 · 自动补差')
       )
     ),
     h('div', { class: 'plan-badge' }, '目标 ' + S.targets.kcal)
@@ -104,28 +69,6 @@ function summaryCard(counted, raw, rem, remC, overP, overF) {
     h('div', { class: 'hint', style: { marginTop: '10px' } },
       `目标：蛋白 ${target.p}g · 脂肪 ${target.f}g · 碳水 ${target.c}g · 纤维 ${target.fiber || 0}g`
     )
-  );
-}
-
-function fixedCard(fixed) {
-  const rows = fixed.rows.map((row) => {
-    const kcal = Math.round((row.food.kcal * row.grams) / 100);
-    const status = row.missing <= 0
-      ? (row.logged > 0 ? `已记 ${Math.round(row.logged)}g` : '已记')
-      : row.logged > 0 ? `还差 ${Math.round(row.missing)}g` : '计划中';
-    return h('div', { class: 'row' },
-      h('div', { class: 'row-main' },
-        h('div', { class: 'row-title' }, row.label + ' · ' + row.note),
-        h('div', { class: 'row-sub num' }, `${row.meal} · ${row.grams}g · ${kcal} kcal`)
-      ),
-      h('div', { class: 'row-val', style: { color: row.missing <= 0 ? 'var(--green)' : 'var(--txt-3)' } }, status)
-    );
-  });
-  return h('div', { class: 'card flush' },
-    cardHead('固定项', '没记也会自动算进今天'),
-    ...rows,
-    h('div', { class: 'hint', style: { padding: '10px 16px 12px' } },
-      '牛奶当水喝、蛋白粉睡前、鸡蛋和花生酱早餐。')
   );
 }
 
@@ -207,7 +150,7 @@ function suggestionCard(suggestion, raw, rem, overP, overF) {
 
   if (!suggestion.slots.length) {
     card.append(h('div', { class: 'hint', style: { padding: '8px 16px 14px' } },
-      raw.kcal <= 20 ? '今天的热量已经够了，不用再加餐。' : '暂时没有需要补的固定食物。'));
+      raw.kcal <= 20 ? '今天的热量已经够了，不用再加餐。' : '暂时没有需要补的食物。'));
   } else {
     card.append(h('div', { class: 'hint', style: { padding: '10px 16px 14px' } },
       '米饭按生米、鸡胸按熟重、土豆按微波前生重；面包按今日实际记录算。'));
@@ -230,9 +173,9 @@ function howtoCard() {
   return h('div', { class: 'card', style: { background: 'var(--card-2)' } },
     h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, '怎么用')),
     h('div', { class: 'hint', style: { whiteSpace: 'pre-line' } },
-      '1. 在「今日」页记你吃过的；这里按今天的实际记录自动扣。\n',
-      '2. 牛奶、蛋白粉、鸡蛋、花生酱是固定项，没记也会自动算；如果你已经记了，不会重复算。\n',
-      '3. 面包按今日实际记录算；米饭、鸡胸、土豆、香蕉如果已经记了会自动扣掉，没记的会在下面建议。\n',
+      '1. 在「今日」页或下面「记一笔」记你吃过的；这里只按今天的实际记录算。\n',
+      '2. 牛奶、蛋白粉、鸡蛋、花生酱也要先记进去才会扣；没记不会自动加。\n',
+      '3. 面包、米饭、鸡胸、土豆、香蕉同样按实际记录算；没记的会在下面建议里补。\n',
       '4. 早餐/午餐的数值一变，下面的晚餐和睡前建议自动重算。'
     )
   );
@@ -241,8 +184,7 @@ function howtoCard() {
 export async function render() {
   const today = todayISO();
   const entries = S.allEntries.filter((e) => e.date === today);
-  const fixed = calcFixed(entries);
-  const counted = totals([...entries, ...fixed.reserves]);
+  const counted = totals(entries);
 
   const target = S.targets;
   const raw = {
@@ -271,7 +213,6 @@ export async function render() {
   root.append(topbar());
   root.append(summaryCard(counted, raw, rem, rem.c, overP, overF));
   root.append(suggestionCard(suggestion, raw, rem, overP, overF));
-  root.append(fixedCard(fixed));
   root.append(entriesCard(entries));
   root.append(supplementCard());
   root.append(howtoCard());
