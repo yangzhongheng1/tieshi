@@ -1,5 +1,5 @@
 /* 铁食 service worker —— cache-first, 离线可用 */
-const VERSION = 'tieshi-v0.1.9';
+const VERSION = 'tieshi-v0.2.1';
 const CORE = [
   './',
   './index.html',
@@ -19,7 +19,9 @@ const CORE = [
   './js/views/trends.js',
   './js/views/me.js',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (e) => {

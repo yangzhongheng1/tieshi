@@ -55,6 +55,7 @@ export const SEED_FOODS = [
   /* ---------- 奶制品 ---------- */
   { id: 'f_milk_whole',  name: '全脂牛奶',        cat: '奶制品', kcal: 61, p: 3.2, f: 3.3, c: 4.8, fiber: 0, serving: { label: '1 杯', grams: 250 } },
   { id: 'f_milk_skim',   name: '脱脂牛奶',        cat: '奶制品', kcal: 34, p: 3.4, f: 0.1, c: 5.0, fiber: 0, serving: { label: '1 杯', grams: 250 } },
+  { id: 'f_milk_prostokvashino', name: 'Простоквашино 牛奶 930ml', cat: '奶制品', kcal: 68, p: 3.3, f: 4.0, c: 4.7, fiber: 0, v: 2, serving: { label: '1 瓶', grams: 930 } },
   { id: 'f_yogurt_greek', name: '希腊酸奶（0 脂）', cat: '奶制品', kcal: 59, p: 10.0, f: 0.4, c: 3.6, fiber: 0, serving: { label: '1 杯', grams: 170 } },
   { id: 'f_yogurt',      name: '原味酸奶（全脂）', cat: '奶制品', kcal: 61, p: 3.5, f: 3.3, c: 4.7, fiber: 0 },
   { id: 'f_cheddar',     name: '切达奶酪',        cat: '奶制品', kcal: 403, p: 25.0, f: 33.0, c: 1.3, fiber: 0 },
@@ -107,6 +108,7 @@ export const SEED_FOODS = [
   { id: 'f_walnut',      name: '核桃',            cat: '坚果油脂', kcal: 654, p: 15.2, f: 65.2, c: 13.7, fiber: 6.7 },
   { id: 'f_cashew',      name: '腰果',            cat: '坚果油脂', kcal: 553, p: 18.2, f: 43.8, c: 30.2, fiber: 3.3 },
   { id: 'f_peanut_butter', name: '花生酱',        cat: '坚果油脂', kcal: 588, p: 25.0, f: 50.0, c: 20.0, fiber: 6.0 },
+  { id: 'f_peanut_butter_pure', name: '花生酱（纯花生）', cat: '坚果油脂', kcal: 551, p: 26.3, f: 45.2, c: 9.9, fiber: 6.0, v: 2, serving: { label: '抹面包 1 次', grams: 23 } },
   { id: 'f_olive_oil',   name: '橄榄油',          cat: '坚果油脂', kcal: 884, p: 0, f: 100, c: 0, fiber: 0, serving: { label: '1 汤匙', grams: 14 } },
   { id: 'f_canola_oil',  name: '菜籽油',          cat: '坚果油脂', kcal: 884, p: 0, f: 100, c: 0, fiber: 0, serving: { label: '1 汤匙', grams: 14 } },
   { id: 'f_coconut_oil', name: '椰子油',          cat: '坚果油脂', kcal: 862, p: 0, f: 100, c: 0, fiber: 0 },

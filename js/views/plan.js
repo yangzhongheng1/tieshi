@@ -307,7 +307,7 @@ export async function render() {
     if (slots && slots.length) root.append(mealCard(m, slots, tpl));
   }
 
-  root.append(h('div', { class: 'card', style: { background: 'rgba(255,255,255,.02)' } },
+  root.append(h('div', { class: 'card', style: { background: 'var(--card-2)' } },
     h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, '怎么用')),
     h('div', { class: 'hint' },
       '1. 上面 4 套计划轮着吃，口味换了但营养素一样。\n',

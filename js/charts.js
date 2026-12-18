@@ -6,7 +6,7 @@ const W = 360;
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
 /* ---------- 目标调整标记（可选 markers） ---------- */
-const MARK_COLOR = '#6AA8FF';
+const MARK_COLOR = '#1A5FD0';
 
 function dayNum(iso) {
   return Math.round(new Date(iso + 'T12:00:00').getTime() / 86400000);
@@ -103,8 +103,8 @@ export function lineChart(el, o = {}) {
   const Y = (v) => T + ih - ((v - min) / (max - min)) * ih;
 
   const gid = 'g' + (++seq);
-  const color = o.color || '#C8FF4D';
-  const avgColor = o.avgColor || '#6AA8FF';
+  const color = o.color || '#1A5FD0';
+  const avgColor = o.avgColor || '#B45F06';
 
   let grid = '';
   const ticks = niceTicks(min, max, 3);
@@ -134,7 +134,7 @@ export function lineChart(el, o = {}) {
   const step = Math.max(1, Math.ceil(data.length / 26));
   data.forEach((d, i) => {
     if (i % step !== 0 && i !== data.length - 1) return;
-    dots += `<circle cx="${X(i).toFixed(1)}" cy="${Y(d.y).toFixed(1)}" r="2.4" fill="#0F1217" stroke="${color}" stroke-width="1.8"/>`;
+    dots += `<circle cx="${X(i).toFixed(1)}" cy="${Y(d.y).toFixed(1)}" r="2.4" fill="#FFFFFF" stroke="${color}" stroke-width="1.8"/>`;
   });
 
   let target = '';
@@ -199,7 +199,7 @@ export function barChart(el, o = {}) {
     const x = L + i * bw + bw * 0.2;
     const w = bw * 0.6;
     const y = Y(d.y);
-    const col = o.colorOf ? o.colorOf(d, i) : (o.color || '#C8FF4D');
+    const col = o.colorOf ? o.colorOf(d, i) : (o.color || '#1A5FD0');
     bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(0, T + ih - y).toFixed(1)}" rx="${Math.min(3, w / 3).toFixed(1)}" fill="${col}"/>`;
   });
 
@@ -272,9 +272,9 @@ export function ring(pct, o = {}) {
     : '';
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#D9FF6E"/><stop offset="100%" stop-color="#8FE02A"/>
+      <stop offset="0%" stop-color="#6DB0FF"/><stop offset="100%" stop-color="#1A5FD0"/>
     </linearGradient></defs>
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${stroke}"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(16,42,67,.10)" stroke-width="${stroke}"/>
     ${progress}
   </svg>`;
 }

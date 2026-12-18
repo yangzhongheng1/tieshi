@@ -248,7 +248,7 @@ function weeklyCard(days) {
     h('div', { class: 'stat' },
       h('div', { class: 'k' }, '训练'),
       h('div', { class: 'v num' }, `${weekSets} 组 · ${weekSessions} 次`),
-      h('div', { class: 'd' }, '有效组 = 重量、次数都 > 0')
+      h('div', { class: 'd' }, '有效组：重量、次数>0')
     ),
     h('div', { class: 'stat' },
       h('div', { class: 'k' }, '体重变化'),

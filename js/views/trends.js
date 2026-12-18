@@ -70,7 +70,7 @@ export async function render() {
     const avg = movingAvg(pts);
     const chart = h('div');
     wCard.append(chart);
-    lineChart(chart, { data: pts, avg, height: 170, color: '#C8FF4D', avgColor: '#6AA8FF', markers: wMarks });
+    lineChart(chart, { data: pts, avg, height: 170, color: '#0E7A52', avgColor: '#1A5FD0', markers: wMarks });
     if (wMarks.length) wCard.append(markerLegend());
 
     const first = pts[0], last = pts[pts.length - 1];
@@ -123,9 +123,9 @@ export async function render() {
   kCard.append(kChart);
   barChart(kChart, {
     bars: kcalBars, target: S.targets.kcal, height: 150,
-    color: '#C8FF4D',
+    color: '#1A5FD0',
     markers: kMarks,
-    colorOf: (d) => (d.y > S.targets.kcal * 1.08 ? '#FFB454' : d.y < S.targets.kcal * 0.85 ? '#6AA8FF' : '#7DE2A8')
+    colorOf: (d) => (d.y > S.targets.kcal * 1.08 ? '#C76A00' : d.y < S.targets.kcal * 0.85 ? '#1A5FD0' : '#0E7A52')
   });
   if (kMarks.length) kCard.append(markerLegend());
   root.append(kCard);
@@ -147,7 +147,7 @@ export async function render() {
   pCard.append(pChart);
   barChart(pChart, {
     bars: pBars, target: S.targets.p, height: 140,
-    colorOf: (d) => (d.y >= S.targets.p ? '#6AA8FF' : 'rgba(106,168,255,.32)')
+    colorOf: (d) => (d.y >= S.targets.p ? '#1A5FD0' : 'rgba(26,95,208,.28)')
   });
   root.append(pCard);
 

@@ -120,7 +120,7 @@ function renderIdle(root) {
     const good = v >= 10 && v <= 22;
     return h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '9px' } },
       h('div', { style: { width: '26px', fontSize: '12.5px', color: 'var(--txt-2)', fontWeight: '600' } }, m),
-      h('div', { class: 'bar', style: { flex: '1' } }, h('i', { style: { width: (p * 100).toFixed(0) + '%', background: good ? 'var(--green)' : v > 0 ? 'var(--amber)' : 'rgba(255,255,255,.1)' } })),
+      h('div', { class: 'bar', style: { flex: '1' } }, h('i', { style: { width: (p * 100).toFixed(0) + '%', background: good ? 'var(--green)' : v > 0 ? 'var(--amber)' : 'var(--line-2)' } })),
       h('div', { class: 'num', style: { width: '44px', textAlign: 'right', fontSize: '12.5px', color: v ? 'var(--txt)' : 'var(--txt-3)', fontWeight: '650' } }, v + ' 组')
     );
   });
