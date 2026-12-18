@@ -184,7 +184,10 @@ export function openFoodPicker(opts = {}) {
     const addQuick = (label, g) => quick.append(h('button', {
       class: 'chip', onclick: () => { grams = g; input.value = g; preview.replaceChildren(...macroStrip(food, g).children); }
     }, label));
-    if (food.serving) addQuick(food.serving.label + ' · ' + food.serving.grams + 'g', food.serving.grams);
+    const servings = [];
+    if (food.serving) servings.push(food.serving);
+    if (Array.isArray(food.servings)) servings.push(...food.servings);
+    servings.forEach((sv) => addQuick(sv.label + ' · ' + sv.grams + 'g', sv.grams));
     [50, 100, 150, 200, 250].forEach((g) => addQuick(g + 'g', g));
 
     s.body.append(back, title, sub);

@@ -4,14 +4,14 @@
 
 export const SEED_FOODS = [
   /* ---------- 主食 ---------- */
-  { id: 'f_rice_raw',    name: '大米（生）',      cat: '主食', kcal: 346, p: 7.9, f: 0.9, c: 77.2, fiber: 0.7, pair: 'f_rice_cooked', pairK: 2.4 },
+  { id: 'f_rice_raw',    name: '大米（生）',      cat: '主食', kcal: 346, p: 7.9, f: 0.9, c: 77.2, fiber: 0.7, pair: 'f_rice_cooked', pairK: 2.4, v: 3, serving: { label: '1 碗', grams: 130 }, servings: [{ label: '2 碗', grams: 260 }] },
   { id: 'f_rice_cooked', name: '米饭（熟）',      cat: '主食', kcal: 144, p: 3.3, f: 0.4, c: 32.2, fiber: 0.3, pair: 'f_rice_raw', pairK: 0.4167 },
   { id: 'f_noodle_raw',  name: '挂面（干）',      cat: '主食', kcal: 348, p: 10.5, f: 1.1, c: 71.5, fiber: 2.2, pair: 'f_noodle_cooked', pairK: 2.8 },
   { id: 'f_noodle_cooked', name: '面条（熟）',    cat: '主食', kcal: 124, p: 3.8, f: 0.4, c: 25.5, fiber: 0.8 },
   { id: 'f_pasta_raw',   name: '意面（干）',      cat: '主食', kcal: 371, p: 13.0, f: 1.5, c: 75.0, fiber: 3.2, pair: 'f_pasta_cooked', pairK: 2.35 },
   { id: 'f_pasta_cooked', name: '意面（熟）',     cat: '主食', kcal: 158, p: 5.8, f: 0.9, c: 30.9, fiber: 1.8 },
   { id: 'f_bread_wheat', name: '全麦面包',        cat: '主食', kcal: 247, p: 13.0, f: 3.4, c: 41.0, fiber: 7.0, serving: { label: '1 片', grams: 35 } },
-  { id: 'f_bread_white', name: '白面包',          cat: '主食', kcal: 265, p: 9.0, f: 3.2, c: 49.0, fiber: 2.7, serving: { label: '1 片', grams: 30 } },
+  { id: 'f_bread_white', name: '白面包',          cat: '主食', kcal: 265, p: 9.0, f: 3.2, c: 49.0, fiber: 2.7, v: 3, serving: { label: '1 片', grams: 30 }, servings: [{ label: '2 片', grams: 60 }, { label: '3 片', grams: 90 }, { label: '4 片', grams: 120 }, { label: '5 片', grams: 150 }] },
   { id: 'f_oats',        name: '燕麦片（干）',    cat: '主食', kcal: 389, p: 16.9, f: 6.9, c: 66.3, fiber: 10.6, serving: { label: '1 份', grams: 60 } },
   { id: 'f_hercules',    name: 'Геркулес 燕麦片', cat: '主食', kcal: 352, p: 12.3, f: 6.2, c: 61.8, fiber: 8.0, v: 2, serving: { label: '1 份', grams: 60 } },
   { id: 'f_grechka',     name: '荞麦（干）',      cat: '主食', kcal: 343, p: 12.6, f: 3.3, c: 62.1, fiber: 10.0, v: 2 },
@@ -91,7 +91,7 @@ export const SEED_FOODS = [
   { id: 'f_eggplant',    name: '茄子',            cat: '蔬菜', kcal: 25, p: 1.0, f: 0.2, c: 5.9, fiber: 3.0 },
 
   /* ---------- 水果 ---------- */
-  { id: 'f_banana',      name: '香蕉',            cat: '水果', kcal: 89, p: 1.1, f: 0.3, c: 22.8, fiber: 2.6, serving: { label: '1 根', grams: 120 } },
+  { id: 'f_banana',      name: '香蕉',            cat: '水果', kcal: 89, p: 1.1, f: 0.3, c: 22.8, fiber: 2.6, v: 3, serving: { label: '1 根', grams: 120 }, servings: [{ label: '2 根', grams: 240 }] },
   { id: 'f_apple',       name: '苹果',            cat: '水果', kcal: 52, p: 0.3, f: 0.2, c: 13.8, fiber: 2.4, serving: { label: '1 个', grams: 180 } },
   { id: 'f_orange',      name: '橙子',            cat: '水果', kcal: 47, p: 0.9, f: 0.1, c: 11.8, fiber: 2.4 },
   { id: 'f_blueberry',   name: '蓝莓',            cat: '水果', kcal: 57, p: 0.7, f: 0.3, c: 14.5, fiber: 2.4 },
