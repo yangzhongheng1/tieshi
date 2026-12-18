@@ -167,6 +167,11 @@ async function ensureSeed() {
   }
   if (patch.length) await db.bulkPut('foods', patch);
 
+  /* 食物库改版：删除不再保留的内置食物；自定义食物和历史记录不动 */
+  const seedIds = new Set(SEED_FOODS.map((f) => f.id));
+  const stale = foods.filter((f) => f.builtin && !seedIds.has(f.id)).map((f) => f.id);
+  if (stale.length) await Promise.all(stale.map((id) => db.del('foods', id)));
+
   const ex = await db.all('exercises');
   if (ex.length === 0) {
     await db.bulkPut('exercises', SEED_EXERCISES.map((e) => ({ ...e, builtin: true })));
